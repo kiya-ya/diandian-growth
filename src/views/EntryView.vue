@@ -7,8 +7,8 @@
       <section class="login-story">
         <span class="login-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/></svg>学习与成长中心</span>
         <h1><span>把每一位新人，</span><span>带成能独当一面的王牌。</span></h1>
-        <p>课程、考试、资质与带教，在一个清晰的工作台里完成。</p>
-        <div class="story-points"><span><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>课程进度清晰可见</span><span><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>考试状态随时掌握</span><span><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>学习绑定一次登录</span></div>
+        <p>课程、考试、资质与成长记录，在一个清晰的工作台里完成。</p>
+        <div class="story-points"><span><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>课程进度清晰可见</span><span><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>考试状态随时掌握</span><span><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>学习考试一次登录</span></div>
       </section>
       <form class="login-card" :class="{ 'has-error': errorMessage }" novalidate :aria-busy="submitting" @submit.prevent="handleSubmit">
         <h2>欢迎回来</h2><p>使用 UID 和密码进入系统</p>

@@ -32,9 +32,6 @@
       <button v-if="results.length > 3" type="button" class="result-toggle" :aria-expanded="showAllResults" @click="showAllResults = !showAllResults">{{ showAllResults ? '收起考试记录' : `展开其余 ${results.length - 3} 次考试` }}<svg viewBox="0 0 24 24" :class="{ open: showAllResults }"><path d="m6 9 6 6 6-6"/></svg></button>
     </template>
 
-    <section class="portal-section" aria-labelledby="binding-title"><div class="portal-section-head"><h2 id="binding-title">我的绑定</h2><small>{{ trainerActivated ? '培训师资质已激活' : '资质激活后开放' }}</small></div></section>
-    <div class="binding-preview"><div><strong>培训师带教与名额</strong><p>{{ trainerActivated ? '进入绑定工作台，查看妹妹、名额与奖励。' : '完成培训师资质后，在这里查看妹妹、名额与奖励。' }}</p></div><button type="button" class="portal-secondary" :disabled="!trainerActivated" @click="goBinding">{{ trainerActivated ? '进入 →' : '未激活' }}</button></div>
-
     <section class="portal-section" aria-labelledby="service-title"><div class="portal-section-head"><h2 id="service-title">账号与服务</h2><small>规则、支持与账号</small></div></section>
     <div class="service-menu"><button type="button" @click="showHelp = true"><span><BookOpenIcon :size="19" aria-hidden="true" />平台规则与帮助</span><span>→</span></button><button type="button" @click="showContact = true"><span><UserIcon :size="19" aria-hidden="true" />联系管理员</span><span>→</span></button></div>
     <div class="service-menu"><button type="button" class="account-danger" @click="logout"><span><LogoutIcon :size="19" aria-hidden="true" />退出登录</span><span>→</span></button></div>
@@ -89,12 +86,10 @@ const queryDetailResult = ref(null)
 const loading = ref(true)
 const showHelp = ref(false)
 const showContact = ref(false)
-const accountRole = ref('')
 const showAllResults = ref(false)
 const visibleResults = computed(() => showAllResults.value ? (results.value || []) : (results.value || []).slice(0, 3))
 const completedCount = computed(() => applyPackages.value.reduce((sum, pkg) => sum + (pkg.completed || 0), 0))
 const activatedCount = computed(() => applyPackages.value.filter(pkg => pkg.app?.status === 'approved').length)
-const trainerActivated = computed(() => accountRole.value === 'trainer' || applyPackages.value.some(pkg => pkg.key === 'trainer' && pkg.app?.status === 'approved'))
 
 async function loadAll() {
   loading.value = true
@@ -148,7 +143,6 @@ function formatTime(value) {
   const date = new Date(value)
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
 }
-function goBinding() { if (trainerActivated.value) router.push('/binding') }
 function logout() {
   localStorage.removeItem('learn_user')
   store.setUserInfo('', '')
@@ -157,7 +151,6 @@ function logout() {
 onMounted(() => {
   let name = store.userName
   let id = store.userPhone
-  try { accountRole.value = JSON.parse(localStorage.getItem('learn_user') || 'null')?.role || '' } catch (error) { accountRole.value = '' }
   if (route.query.uid) {
     id = String(route.query.uid)
     if (route.query.nickname) name = String(route.query.nickname)
@@ -210,10 +203,6 @@ onMounted(() => {
 .result-row small { display: block; margin-top: 4px; color: var(--portal-muted); font-size: 10px; }
 .result-score { font-size: 15px; font-weight: 800; white-space: nowrap; }
 .result-arrow { color: var(--portal-muted); }
-.binding-preview { display: flex; margin: 0 16px 26px; padding: 17px; border: 1px solid var(--portal-border); border-radius: 15px; background: #f0ebe2; align-items: center; justify-content: space-between; gap: 14px; }
-.binding-preview strong { display: block; font-size: 13px; }
-.binding-preview p { margin: 4px 0 0; color: var(--portal-muted); font-size: 10px; line-height: 1.5; }
-.binding-preview button { flex-shrink: 0; min-height: 36px; padding: 0 11px; font-size: 11px; }
 .service-menu { margin: 0 16px 16px; overflow: hidden; border: 1px solid var(--portal-border); border-radius: 16px; background: var(--portal-surface); }
 .service-menu button { display: flex; width: 100%; min-height: 60px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--portal-border); background: transparent; color: var(--portal-text); align-items: center; justify-content: space-between; text-align: left; }
 .service-menu button:last-child { border-bottom: 0; }

@@ -9,7 +9,6 @@ import PackageLearnMagazine from '../views/PackageLearnMagazine.vue'
 import MineView from '../views/MineView.vue'
 import ExamCenter from '../views/ExamCenter.vue'
 import HomeView from '../views/HomeView.vue'
-import BindingView from '../views/BindingView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -26,7 +25,7 @@ const router = createRouter({
     { path: '/query', redirect: to => ({ path: '/mine', query: to.query }) },
     { path: '/mine', name: 'mine', component: MineView },
     { path: '/exam-center', name: 'exam-center', component: ExamCenter },
-    { path: '/binding', name: 'binding', component: BindingView },
+    { path: '/binding', redirect: '/home' },
     { path: '/exam', name: 'exam', component: ExamView },
     { path: '/result', name: 'result', component: ResultView },
     { path: '/admin', name: 'admin', component: AdminView },

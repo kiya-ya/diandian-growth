@@ -2142,21 +2142,6 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (pathname === '/api/learn/session' && req.method === 'GET') {
-    const trainerBase = process.env.TRAINER_INTERNAL_URL || 'http://127.0.0.1:5000';
-    fetch(`${trainerBase}/api/portal/me`, {
-      headers: { Cookie: req.headers.cookie || '' },
-      signal: AbortSignal.timeout(5000),
-    }).then(async response => {
-      res.writeHead(response.status);
-      res.end(await response.text());
-    }).catch(error => {
-      res.writeHead(502);
-      res.end(JSON.stringify({ ok: false, msg: `登录状态读取失败：${error.message}` }));
-    });
-    return;
-  }
-
   // 学习首页数据：两个课包 + 进度 + 考试状态 + 成绩记录
   if (pathname === '/api/learn/home' && req.method === 'GET') {
     const uid = query.uid || '';

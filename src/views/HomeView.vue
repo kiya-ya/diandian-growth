@@ -24,7 +24,6 @@
       <div class="home-directory">
         <button type="button" @click="router.push('/learn')"><span class="home-directory-icon"><svg viewBox="0 0 24 24"><path d="M2.5 5.5S5 4 8.5 4s6 1.5 6 1.5v15s-2.5-1.5-6-1.5-6 1.5-6 1.5z"/><path d="M21.5 5.5S19 4 15.5 4s-6 1.5-6 1.5v15"/></svg></span><b>学习</b><small>{{ primaryPackage ? `必修 ${primaryPackage.completed_courses}/${primaryPackage.total_courses}` : '课程与进度' }}</small></button>
         <button type="button" @click="router.push('/exam-center')"><span class="home-directory-icon"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m9.5 13.5 2 2 4-4.5"/></svg></span><b>考试</b><small>{{ examSubtitle }}</small></button>
-        <button type="button" @click="goBinding"><span class="home-directory-icon"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><b>绑定</b><small>名额 · 学员 · 奖励</small></button>
       </div>
 
       <section class="portal-section" aria-labelledby="share-title">
@@ -103,7 +102,6 @@ function openCourse(course) {
   if (course.locked) return
   router.push(`/learn/course/${course.id}`)
 }
-function goBinding() { router.push('/binding') }
 
 async function load() {
   loading.value = true
@@ -152,7 +150,7 @@ onMounted(() => {
 .home-resume-track { grid-column: 2/-1; height: 4px; overflow: hidden; border-radius: 4px; background: var(--portal-track); }
 .home-resume-track i { display: block; height: 100%; border-radius: inherit; background: var(--portal-gold); }
 .home-directory-title { margin: 0 20px 14px; }
-.home-directory { display: grid; margin: 0 16px 28px; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
+.home-directory { display: grid; margin: 0 16px 28px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
 .home-directory button { display: flex; min-height: 132px; padding: 15px 7px; border: 1px solid var(--portal-border); border-radius: 16px; background: var(--portal-surface); color: var(--portal-text); flex-direction: column; align-items: center; justify-content: center; gap: 7px; text-align: center; transition: border-color .18s,box-shadow .18s,transform .12s; }
 .home-directory button:hover { border-color: #d6c3a5; box-shadow: 0 10px 24px rgba(60,42,26,.08); }
 .home-directory button:active { transform: scale(.975); }
